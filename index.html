@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareTime | Healthcare Reminder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">✚</span><span>CareTime</span></div>
+    <p class="side-label">MENU</p>
+    <button class="nav-link active" data-page="dashboard">▦ <span>Dashboard</span></button>
+    <button class="nav-link" data-page="medicines">＋ <span>Medicine Reminders</span></button>
+    <button class="nav-link" data-page="appointments">▣ <span>Appointments</span></button>
+    <button class="nav-link" data-page="habits">♡ <span>Daily Health</span></button>
+    <button class="nav-link" data-page="profile">⚙ <span>Profile</span></button>
+    <div class="sidebar-note"><div class="note-icon">♥</div><b>Take care of yourself</b><p>Small healthy habits make a big difference.</p></div>
+    <div class="side-footer">CARETIME · HEALTH MADE SIMPLE</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><p class="eyebrow">YOUR PERSONAL HEALTH COMPANION</p><h1 id="page-title">Dashboard</h1></div>
+      <div class="top-actions"><span class="today" id="today-label"></span><div class="avatar" id="avatar">U</div></div>
+    </header>
+
+    <section class="page active" id="dashboard">
+      <div class="welcome"><div><p class="eyebrow light">WELCOME BACK</p><h2>Make today a healthy day.</h2><p>Keep track of your medicines, appointments and daily habits.</p></div><div class="welcome-art">✚</div></div>
+      <div class="stats">
+        <article class="stat-card"><div class="stat-icon purple">＋</div><div><p>Medicine reminders</p><strong id="medicine-count">0</strong><small>Active reminders</small></div></article>
+        <article class="stat-card"><div class="stat-icon blue">▣</div><div><p>Appointments</p><strong id="appointment-count">0</strong><small>Upcoming visits</small></div></article>
+        <article class="stat-card"><div class="stat-icon green">♡</div><div><p>Daily habits</p><strong id="habit-count">0</strong><small>Habits to complete</small></div></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel"><div class="panel-heading"><div><h3>Today's reminders</h3><p>Your scheduled health activities</p></div><button class="text-btn" data-go="medicines">Manage reminders →</button></div><div id="today-list" class="reminder-list"></div></article>
+        <article class="panel tip-panel"><div class="tip-symbol">☀</div><h3>Daily health tip</h3><p>Drink water regularly throughout the day. Staying hydrated supports your body's normal functions.</p><span class="tip-tag">HEALTHY HABIT</span></article>
+      </div>
+      <p class="disclaimer">CareTime is a reminder tool, not a medical advice service. Follow instructions from your healthcare professional.</p>
+    </section>
+
+    <section class="page" id="medicines">
+      <div class="section-intro"><div><h2>Medicine reminders</h2><p>Keep your medicine schedule organised.</p></div><button class="primary-btn" id="add-medicine">＋ Add medicine</button></div>
+      <div class="panel"><div class="panel-heading"><div><h3>Your medicines</h3><p>Add, review or remove a reminder.</p></div></div><div id="medicine-list" class="table-list"></div></div>
+      <div class="info-banner">Reminder times are stored in this browser. Keep this page open to receive in-page alerts.</div>
+    </section>
+
+    <section class="page" id="appointments">
+      <div class="section-intro"><div><h2>Doctor appointments</h2><p>Remember your upcoming healthcare visits.</p></div><button class="primary-btn" id="add-appointment">＋ Add appointment</button></div>
+      <div class="panel"><div class="panel-heading"><div><h3>Appointment schedule</h3><p>Your planned visits</p></div></div><div id="appointment-list" class="table-list"></div></div>
+    </section>
+
+    <section class="page" id="habits">
+      <div class="section-intro"><div><h2>Daily health habits</h2><p>Build small habits that support your wellbeing.</p></div><button class="primary-btn" id="add-habit">＋ Add habit</button></div>
+      <div class="habit-grid" id="habit-list"></div>
+      <div class="info-banner">Tick a habit when you complete it. Your progress is saved on this device.</div>
+    </section>
+
+    <section class="page" id="profile">
+      <div class="section-intro"><div><h2>Your profile</h2><p>Personalise your CareTime experience.</p></div></div>
+      <div class="panel profile-panel"><div class="profile-avatar">U</div><label>Full name<input id="profile-name" type="text" placeholder="Enter your name"></label><label>Email address<input id="profile-email" type="email" placeholder="you@example.com"></label><button class="primary-btn" id="save-profile">Save profile</button><p class="small-muted">This demo stores profile information locally in your browser. No account or cloud server is connected.</p></div>
+      <div class="panel notification-panel"><h3>Notifications</h3><p>Allow browser notifications to receive reminder alerts while this website is open.</p><button class="secondary-btn" id="enable-notifications">Enable notifications</button><span id="notification-status" class="small-muted"></span></div>
+    </section>
+  </main>
+
+  <dialog id="item-dialog">
+    <form method="dialog" id="item-form">
+      <div class="dialog-heading"><div><p class="eyebrow">CA RETIME</p><h2 id="dialog-title">Add reminder</h2></div><button class="close-btn" value="cancel" aria-label="Close">×</button></div>
+      <div id="dialog-fields"></div>
+      <div class="dialog-actions"><button class="secondary-btn" value="cancel">Cancel</button><button class="primary-btn" id="save-item" value="default">Save reminder</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
